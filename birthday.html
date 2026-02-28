@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sweet Sixteen Surprise 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  background: linear-gradient(to bottom,#ffd6ec,#ffc2e2);
+  overflow:hidden;
+}
+
+.hidden{display:none;}
+
+h1{margin-top:60px;color:#d63384;}
+
+button{
+  padding:12px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  margin:10px;
+  background:#ff69b4;
+  color:white;
+}
+
+#noBtn{ position:absolute; }
+
+/* ===== CAKE (PRETTIER) ===== */
+.cake{
+  position:relative;
+  margin:60px auto;
+  width:220px;
+  height:140px;
+  background:linear-gradient(to bottom,#ff9fd2,#ff85c1);
+  border-radius:20px;
+  box-shadow:0 12px #ff5fa2;
+}
+
+.icing{
+  position:absolute;
+  top:-25px;
+  width:100%;
+  height:50px;
+  background:#ffe6f2;
+  border-radius:50%;
+  box-shadow:0 5px 10px rgba(255,182,193,0.6);
+}
+
+.cake::after{
+  content:"♡  ♡  ♡";
+  position:absolute;
+  bottom:20px;
+  left:55px;
+  font-size:18px;
+  color:white;
+}
+
+.candle{
+  position:absolute;
+  top:-60px;
+  width:12px;
+  height:50px;
+  background:white;
+  border-radius:5px;
+}
+
+.candle:nth-child(2){left:50px;}
+.candle:nth-child(3){left:100px;}
+.candle:nth-child(4){left:150px;}
+
+.flame{
+  width:14px;
+  height:18px;
+  background:radial-gradient(circle,gold 40%,orange 70%);
+  border-radius:50%;
+  position:absolute;
+  top:-20px;
+  display:none;
+  animation:flicker 1s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);opacity:1;}
+  to{transform:scale(1.25);opacity:.75;}
+}
+
+/* sparkles around cake */
+.sparkle{
+  position:absolute;
+  font-size:20px;
+  animation:sparkleFloat 3s infinite ease-in-out;
+}
+
+@keyframes sparkleFloat{
+  0%{opacity:0;transform:translateY(0);}
+  50%{opacity:1;transform:translateY(-15px);}
+  100%{opacity:0;transform:translateY(-30px);}
+}
+
+/* fadeOut animation */
+@keyframes fadeOut{
+  0%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:scale(1.3);}
+}
+
+/* ===== SURPRISE ===== */
+.surprise{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  transition:1s ease;
+  text-align:center;
+  max-width:90%;
+}
+
+.surprise img{
+  width:300px;
+  border-radius:25px;
+  box-shadow:0 0 30px #ff69b4;
+}
+
+.doodles{
+  font-size:30px;
+  margin-top:15px;
+}
+
+.message{
+  margin-top:20px;
+  font-size:18px;
+  color:#c2185b;
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  box-shadow:0 0 15px #ffb6d9;
+}
+
+/* secret message */
+.secretBox{
+  margin-top:20px;
+  display:none;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  font-size:20px;
+  line-height:1.5;
+  color:#c2185b;
+  background: #fff0f6;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 0 30px #ffb6d9;
+  max-width:90%;
+  margin-left:auto;
+  margin-right:auto;
+  position:relative;
+  overflow:hidden;
+}
+
+/* cute static bows */
+.secretBox::before, .secretBox::after{
+  content:"✨🎀✨";
+  position:absolute;
+  font-size:25px;
+  color:#ff69b4;
+}
+.secretBox::before{ top:-20px; left:10px; }
+.secretBox::after{ bottom:-20px; right:10px; }
+
+/* floating bows */
+.floatingBow{
+  position:absolute;
+  font-size:22px;
+  color:#ff69b4;
+  animation:floatUp 4s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  50%{transform:translateY(-30px) scale(1.2);opacity:0.8;}
+  100%{transform:translateY(-60px) scale(1.4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+  <h1 id="loadingText">Initializing...</h1>
+</div>
+
+<!-- QUESTION -->
+<div id="questionScreen" class="hidden">
+  <h1>Are You Ready? 💖</h1>
+  <button onclick="showCake()">Yes I'm Ready 🎀</button>
+  <button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<!-- CAKE -->
+<div id="cakeScreen" class="hidden">
+  <h1>Make a Wish 🎂</h1>
+
+  <div class="cake">
+    <div class="icing"></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+  </div>
+
+  <div class="sparkle" style="top:200px; left:30%;">✨</div>
+  <div class="sparkle" style="top:230px; right:30%;">✨</div>
+  <div class="sparkle" style="top:260px; left:40%;">✨</div>
+  <div class="sparkle" style="top:210px; right:40%;">✨</div>
+
+  <button onclick="lightCandles()">Light Candles 🔥</button>
+  <button onclick="blowCandles()">Blow Candles 💨</button>
+</div>
+
+<!-- SURPRISE -->
+<div class="surprise" id="surprise">
+  <img id="surpriseImg" src="Arpita.jpg">
+  <div class="doodles">✨💖🪷🎉🪄🎂🍾🌹🎀💗✨</div>
+
+  <div class="message">
+    <h2>Happy Sweet Sixteen!!! 🎉🫂🍾💖</h2>
+    <p>
+      May this year be filled with confidence, laughter, glow-ups, 
+      big dreams, and the kind of happiness that makes your heart feel full.
+    </p>
+  </div>
+
+  <button onclick="showSecret()">Open Secret 🎀</button>
+
+  <div class="secretBox" id="secretBox">
+    <p>
+Happy Birthday brooo! damn ur Sixteen already it feels like we were just talking abt our birthday's yesterday and u already grew up?! *hmph* 😾 not fair buttt again enjoy thisss day, make it completely all abt u!!
+It’s crazy how we were just two people a while back and now you feel like home. In such a short time, you’ve understood parts of me that people haven’t in years.
+Thank youuhh so much for listening to my overthinking, for staying during my quiet days, and for making me feel seen without judging me. You came into my life so very suddenly, but honestly thats the best thing that happened.
+I don’t know what the future holds, but I know I’m grateful for what we have. I hope this year gives you the same comfort and love you give to everyone else.
+You deserve the softest happiness. Always. 🤍✨  
+    </p>
+  </div>
+</div>
+
+<script>
+
+/* SLOW LOADING */
+let steps=[
+"Initializing...",
+"Loading magic...",
+"Detecting Beauty...",
+"Scanning Sweet Sixteen Energy...",
+"Almost Ready...",
+"Confirmed 💖"
+];
+let i=0;
+function nextStep(){
+  if(i<steps.length){
+    document.getElementById("loadingText").innerText=steps[i];
+    i++;
+    setTimeout(nextStep,2000);
+  }else{
+    document.getElementById("loadingScreen").style.display="none";
+    document.getElementById("questionScreen").classList.remove("hidden");
+  }
+}
+nextStep();
+
+/* NO BUTTON + CAT */
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+  btn.style.top=Math.random()*(window.innerHeight-50)+"px";
+
+  let kitten=document.createElement("img");
+  kitten.src="Cat.jpg";
+  kitten.style.position="absolute";
+  kitten.style.width="120px";
+  kitten.style.borderRadius="20px";
+  kitten.style.left=Math.random()*(window.innerWidth-120)+"px";
+  kitten.style.top=Math.random()*(window.innerHeight-120)+"px";
+  kitten.style.boxShadow="0 0 15px pink";
+  document.body.appendChild(kitten);
+
+  let text=document.createElement("div");
+  text.innerText="Don’t press nooo 🥺💖";
+  text.style.position="absolute";
+  text.style.fontSize="20px";
+  text.style.color="#ff1493";
+  text.style.fontWeight="bold";
+  text.style.left=Math.random()*(window.innerWidth-200)+"px";
+  text.style.top=Math.random()*(window.innerHeight-100)+"px";
+  text.style.animation="fadeOut 2s forwards";
+  document.body.appendChild(text);
+
+  setTimeout(()=>{ kitten.remove(); text.remove(); },2000);
+}
+
+/* SHOW CAKE */
+function showCake(){
+  document.getElementById("questionScreen").style.display="none";
+  document.getElementById("cakeScreen").classList.remove("hidden");
+}
+
+/* LIGHT / BLOW */
+function lightCandles(){ document.querySelectorAll(".flame").forEach(f=>f.style.display="block"); }
+function blowCandles(){
+  document.getElementById("cakeScreen").style.display="none";
+  document.body.style.background="#fff0f6";
+  document.getElementById("surprise").style.transform="translate(-50%,-50%) scale(1)";
+}
+
+/* SECRET MESSAGE + FLOATING BOWS */
+function showSecret(){
+  document.getElementById("surpriseImg").style.display="none";
+  let box=document.getElementById("secretBox");
+  box.style.display="block";
+
+  // create floating bows
+  for(let i=0;i<15;i++){
+    let bow=document.createElement("div");
+    bow.classList.add("floatingBow");
+    bow.innerText="🎀";
+    bow.style.left=Math.random()*90+"%";
+    bow.style.top=Math.random()*80+"%";
+    bow.style.animationDelay=(Math.random()*3)+"s";
+    document.body.appendChild(bow);
+
+    // remove after 6s
+    setTimeout(()=>{ bow.remove(); },6000);
+  }
+}
+
+</script>
+</body>
+</html>
